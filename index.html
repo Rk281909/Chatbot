@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINOD CHATBOT - Futuristic AI</title>
+    <!-- Tailwind CSS load kar rahe hain -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome icons ke liye -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Futuristic Fonts load kar rahe hain -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables futuristic theme ke liye */
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #050510;
+            --glass-bg: rgba(10, 10, 25, 0.65);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark-bg);
+            color: #fff;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.08), transparent 25%);
+        }
+
+        /* Futuristic Heading Font */
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Glassmorphism aur Neon effects */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .neon-border-bot {
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3), inset 0 0 5px rgba(0, 243, 255, 0.2);
+        }
+
+        .neon-border-user {
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 10px rgba(188, 19, 254, 0.3), inset 0 0 5px rgba(188, 19, 254, 0.2);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+        }
+
+        /* Logo Styling */
+        .app-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px var(--neon-blue); }
+            100% { box-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-blue); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 10px;
+            box-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        /* Typing Indicator Animation */
+        .typing-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: var(--neon-blue);
+            border-radius: 50%;
+            margin: 0 3px;
+            box-shadow: 0 0 8px var(--neon-blue);
+            animation: type-bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes type-bounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+            40% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Message pop-in animation */
+        .msg-animate {
+            animation: slideUp 0.3s ease-out forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-content {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input field glow on focus */
+        .input-glow:focus-within {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            border-color: var(--neon-blue);
+        }
+    </style>
+</head>
+<body class="flex flex-col">
+
+    <!-- Header Section -->
+    <header class="glass-panel text-white py-3 px-6 flex items-center justify-between z-10 border-b border-cyan-500/30">
+        <div class="flex items-center gap-4">
+            <!-- User dwara di gayi image as Logo -->
+            <img src="1001034257.jpg" alt="Vinod Logo" class="app-logo">
+            <div>
+                <h1 class="font-orbitron font-bold text-2xl tracking-wider text-cyan-400 neon-text">VINOD CHATBOT</h1>
+                <p class="text-cyan-200 text-sm tracking-widest opacity-80">ADVANCED AI SYSTEM V2.0</p>
+            </div>
+        </div>
+        <button id="clear-chat" class="text-cyan-300 hover:text-cyan-100 hover:shadow-[0_0_10px_#00f3ff] transition-all p-2 rounded-full" title="Chat Clear Karein">
+            <i class="fa-solid fa-power-off text-xl"></i>
+        </button>
+    </header>
+
+    <!-- Chat Messages Area -->
+    <main id="chat-container" class="flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-5 z-0 relative">
+        <!-- Background Grid Line effect -->
+        <div class="absolute inset-0 pointer-events-none opacity-10" style="background-image: linear-gradient(#00f3ff 1px, transparent 1px), linear-gradient(90deg, #00f3ff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <!-- Welcome Message -->
+        <div class="flex items-start gap-3 w-full msg-animate">
+            <img src="1001034257.jpg" alt="Bot Avatar" class="w-10 h-10 rounded-full border border-cyan-400 shadow-[0_0_10px_#00f3ff] object-cover flex-shrink-0">
+            <div class="glass-panel neon-border-bot text-cyan-50 rounded-2xl rounded-tl-none px-5 py-3 max-w-[85%] sm:max-w-[75%]">
+                <p class="message-content">Namaste! Main <strong>VINOD CHATBOT</strong> hoon, ek advanced AI system. Boliye, main aaj aapki kya madad kar sakta hoon?</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Input Box Area -->
+    <footer class="glass-panel p-4 pb-6 sm:pb-4 border-t border-cyan-500/30 z-10">
+        <div class="max-w-5xl mx-auto flex items-end gap-3 bg-black/50 border border-gray-700 rounded-2xl p-2 transition-all input-glow">
+            <textarea 
+                id="user-input" 
+                rows="1"
+                class="w-full bg-transparent border-none focus:ring-0 resize-none max-h-32 px-3 py-2 text-white placeholder-cyan-700/50 outline-none font-rajdhani text-lg" 
+                placeholder="Yahan apna message type karein..."
+            ></textarea>
+            <button 
+                id="send-btn" 
+                class="bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl w-12 h-12 flex-shrink-0 flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed mb-1 mr-1 shadow-[0_0_10px_rgba(0,243,255,0.5)]"
+            >
+                <i class="fa-solid fa-paper-plane text-lg"></i>
+            </button>
+        </div>
+        <p class="text-center text-xs text-cyan-600/60 mt-2 font-orbitron tracking-widest uppercase">
+            System encrypted // AI se galti ho sakti hai
+        </p>
+    </footer>
+
+    <script>
+        // API aur Model Configuration
+        const API_KEY = 'sk_df6b03f61c0b4ce4dd25b8d288862b0f';
+        const API_URL = 'https://api.inceptionlabs.ai/v1/chat/completions';
+        const MODEL_NAME = 'mercury-2';
+
+        // HTML Elements ko select karna
+        const chatContainer = document.getElementById('chat-container');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const clearBtn = document.getElementById('clear-chat');
+
+        // Chat history store karne ke liye array
+        let conversationHistory = [];
+
+        // Textarea ko automatically resize karne ka function
+        userInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight < 128 ? this.scrollHeight : 128) + 'px';
+            
+            // Text hone par send button enable karna
+            if(this.value.trim().length > 0) {
+                sendBtn.removeAttribute('disabled');
+            } else {
+                sendBtn.setAttribute('disabled', 'true');
+            }
+        });
+
+        // Enter dabane par message send karna (Shift+Enter se nayi line)
+        userInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Send aur Clear buttons ke click events
+        sendBtn.addEventListener('click', sendMessage);
+
+        clearBtn.addEventListener('click', () => {
+            if(confirm('Kya aap sach mein saari chat delete karna chahte hain?')) {
+                conversationHistory = [];
+                // Sirf pehla welcome message rakh kar baaki sab delete kar do
+                while (chatContainer.children.length > 2) { // 2 because of background grid div
+                    chatContainer.removeChild(chatContainer.lastChild);
+                }
+            }
+        });
+
+        // Message bhejne ka main function
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // 1. User ka message screen par dikhana
+            appendMessage('user', text);
+            
+            // 2. History mein save karna
+            conversationHistory.push({ role: 'user', content: text });
+
+            // 3. Input box khali karna
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            sendBtn.setAttribute('disabled', 'true');
+
+            // 4. Bot ki typing animation dikhana
+            const typingId = showTypingIndicator();
+
+            try {
+                // 5. InceptionLabs API ko call karna
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}` 
+                    },
+                    body: JSON.stringify({
+                        model: MODEL_NAME,
+                        messages: conversationHistory
+                    })
+                });
+
+                const data = await response.json();
+                
+                // 6. Typing animation hata dena
+                removeElement(typingId);
+
+                // 7. Bot ka reply screen par dikhana
+                if (response.ok && data.choices && data.choices.length > 0) {
+                    const botReply = data.choices[0].message.content;
+                    appendMessage('assistant', botReply);
+                    conversationHistory.push({ role: 'assistant', content: botReply });
+                } else {
+                    const errorMsg = data.error?.message || 'API se sahi javab nahi mila.';
+                    appendMessage('system', `Error: ${errorMsg}`);
+                    console.error("API Error:", data);
+                }
+
+            } catch (error) {
+                removeElement(typingId);
+                appendMessage('system', 'Network Error: API se connect nahi ho paya. Kripya internet connection check karein.');
+                console.error("Fetch Error:", error);
+            }
+        }
+
+        // Screen par naya message jodne ka function
+        function appendMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex items-start gap-3 w-full msg-animate ${sender === 'user' ? 'flex-row-reverse' : ''}`;
+
+            let avatar = '';
+            let bubbleStyles = '';
+
+            if (sender === 'user') {
+                // User ke liye neon purple theme
+                avatar = `<div class="bg-fuchsia-900 text-fuchsia-300 rounded-full w-10 h-10 flex-shrink-0 flex items-center justify-center text-lg shadow-[0_0_10px_#bc13fe] border border-fuchsia-400"><i class="fa-solid fa-user-astronaut"></i></div>`;
+                bubbleStyles = 'glass-panel neon-border-user text-fuchsia-50 rounded-tr-none';
+            } else if (sender === 'assistant') {
+                // Bot ke liye aapki di hui image aur neon blue theme
+                avatar = `<img src="1001034257.jpg" alt="Bot Avatar" class="w-10 h-10 rounded-full border border-cyan-400 shadow-[0_0_10px_#00f3ff] object-cover flex-shrink-0">`;
+                bubbleStyles = 'glass-panel neon-border-bot text-cyan-50 rounded-tl-none';
+            } else {
+                // System/Error messages ke liye red theme
+                avatar = `<div class="bg-red-900/80 text-red-400 rounded-full w-10 h-10 flex-shrink-0 flex items-center justify-center text-lg shadow-[0_0_10px_red] border border-red-500"><i class="fa-solid fa-triangle-exclamation"></i></div>`;
+                bubbleStyles = 'bg-red-950/50 border border-red-500/50 text-red-200 rounded-tl-none shadow-[0_0_15px_rgba(255,0,0,0.2)]';
+            }
+
+            messageDiv.innerHTML = `
+                ${avatar}
+                <div class="rounded-2xl px-5 py-3 max-w-[85%] sm:max-w-[75%] ${bubbleStyles}">
+                    <p class="message-content">${escapeHTML(text)}</p>
+                </div>
+            `;
+
+            chatContainer.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // Typing animation dikhane ka function
+        function showTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const typingDiv = document.createElement('div');
+            typingDiv.id = id;
+            typingDiv.className = `flex items-start gap-3 w-full msg-animate`;
+            
+            typingDiv.innerHTML = `
+                <img src="1001034257.jpg" alt="Bot Avatar" class="w-10 h-10 rounded-full border border-cyan-400 shadow-[0_0_10px_#00f3ff] object-cover flex-shrink-0">
+                <div class="glass-panel neon-border-bot rounded-2xl rounded-tl-none px-5 py-4">
+                    <div class="flex items-center h-full">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            
+            chatContainer.appendChild(typingDiv);
+            scrollToBottom();
+            return id;
+        }
+
+        // Element hatane ka function
+        function removeElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Chat ko sabse niche scroll karne ka function
+        function scrollToBottom() {
+            chatContainer.scrollTo({
+                top: chatContainer.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        // HTML tags ko normal text mein badalna (Security ke liye)
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag])
+            );
+        }
+        
+        // Shuruat mein send button disable rakhna
+        sendBtn.setAttribute('disabled', 'true');
+    </script>
+</body>
+</html>
+
+
